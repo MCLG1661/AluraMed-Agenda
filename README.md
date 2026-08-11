@@ -94,15 +94,15 @@ A interface incorpora práticas de acessibilidade, incluindo :
 
 ## 🛠️ Tecnologias Utilizadas
 
-**HTML5** Estrutura semântica a Aplicasção
+**HTML5** - Estrutura semântica a Aplicasção
 
-**CSS3** Estilização e Responsividade
+**CSS3** - Estilização e Responsividade
 
-**JavaScript (Vanilla)** Interatividade e Funcionalidades interativas
+**JavaScript (Vanilla)** - Interatividade e Funcionalidades interativas
 
-**Font Awesome** Ícones da Aplicação
+**Font Awesome** - Ícones da Aplicação
 
-**Google Fonts** (Montserrat) Tipografia
+**Google Fonts** (Montserrat) - Tipografia
 
 ---
 
