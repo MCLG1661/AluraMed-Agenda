@@ -1,7 +1,18 @@
-# 7DaysOfCode - Responsividade-Web
+## 📋 AluraMed Agenda 
 
-## 📋 AluraMed Agenda - Sistema de Consultas Médicas
+*Interface Responsiva para Gestão de Consultas Médicas*
 
+![HTML5](https://img.shields.io/badge/HTML5-Frontend-orange?logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive-blue?logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow?logo=javascript)
+![Responsive](https://img.shields.io/badge/Design-Responsive-success)
+![Mobile First](https://img.shields.io/badge/Approach-Mobile%20First-purple)
+![Alura](https://img.shields.io/badge/Alura-7DaysOfCode-0A3871)
+
+Projeto Front-end desenvolvido durante o 7 Days of Code — Responsividade Web da Alura, com o objetivo de construir uma interface responsiva para acompanhamento e organização de consultas médicas.
+A aplicação foi desenvolvida seguindo a abordagem Mobile First, adaptando automaticamente a experiência de navegação para diferentes tamanhos de tela.
+
+---
 
 ## 🏥 Sobre o Projeto
 
