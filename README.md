@@ -14,38 +14,109 @@ A aplicação foi desenvolvida seguindo a abordagem Mobile First, adaptando auto
 
 ---
 
-## 🏥 Sobre o Projeto
+## 💼 Contexto do Projeto
 
-É uma aplicação web responsiva desenvolvida para clínicas médicas, permitindo que médicos e médicas tenham controle completo sobre todas as consultas agendadas, sejam presenciais ou remotas. O sistema foi desenvolvido seguindo princípios de Mobile First e Design Responsivo.
+O desafio propõe o desenvolvimento de uma interface para profissionais de uma clínica médica acompanharem sua agenda de consultas.
+A aplicação apresenta informações dos pacientes e permite diferenciar consultas presenciais e remotas, além de disponibilizar mecanismos para facilitar a localização e organização dos atendimentos.
 
-## 📁 Estrutura do Projeto
+---
 
-medcontrol/
-├── index.html          # Página principal
+## 🎯 Objetivo
 
-├── style.css           # Estilos completos
+Desenvolver uma interface web responsiva que permita visualizar e organizar consultas médicas presenciais e remotas, aplicando na prática conceitos fundamentais de :
 
-├── script.js           # Lógica JavaScript
+- HTML semântico
+- CSS responsivo
+- Mobile First
+- Unidades relativas
+- JavaScript
+- Acessibilidade
+- Experiência do usuário
 
-└── assets/             # Recursos (opcional)
-    ├── icons/          # Ícones SVG
-    └── images/         # Imagens de perfil
+---
+
+##✨ Funcionalidades
+
+📅 Gestão de Consultas
+- Visualização das consultas agendadas
+- Organização das consultas por data
+- Diferenciação entre consultas presenciais e remotas
+- Identificação de atendimentos prioritários
+- Exibição das informações dos pacientes
+
+🔍 Busca e Filtros
+
+A interface permite filtrar as consultas por :
+
+- Todas
+- Presenciais
+- Remotas
+- Hoje
+
+Também é possível realizar buscas por paciente ou motivo da consulta.
+
+---
+
+## 📱 Design Responsivo
+
+O projeto foi desenvolvido utilizando a abordagem Mobile First, priorizando inicialmente a experiência em dispositivos móveis e posteriormente adaptando o layout para telas maiores.
+
+```text
+Mobile
+   ↓
+Tablet
+   ↓
+Desktop
+
+```
+
+Entre as técnicas utilizadas estão :
+
+- Media Queries
+- Unidades relativas (rem, % e vw)
+- Layouts flexíveis
+- Componentes adaptáveis
+-Organização consistente de espaçamentos
+- Tipografia responsiva
+
+---
+
+## ♿ Acessibilidade
+
+A interface incorpora práticas de acessibilidade, incluindo :
+
+- Navegação por teclado
+- Uso de atributos ARIA
+- Estrutura HTML semântica
+- Organização visual consistente
+
+---
 
 ## 🛠️ Tecnologias Utilizadas
 
-HTML5 - Estrutura semântica
+**HTML5** Estrutura semântica a Aplicasção
 
-CSS3 - Estilização com variáveis CSS e unidades relativas
+**CSS3** Estilização e Responsividade
 
-JavaScript (Vanilla) - Funcionalidades interativas
+**JavaScript (Vanilla)** Interatividade e Funcionalidades interativas
 
-Font Awesome - Ícones vetoriais
+**Font Awesome** Ícones da Aplicação
 
-Google Fonts (Montserrat) - Tipografia moderna
+**Google Fonts** (Montserrat) Tipografia
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+7DaysOfCode---Responsividade-Web/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+
+```
 
 ## ✨ Funcionalidades Principais
 
