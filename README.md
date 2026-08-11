@@ -38,6 +38,7 @@ Desenvolver uma interface web responsiva que permita visualizar e organizar cons
 ##✨ Funcionalidades
 
 📅 Gestão de Consultas
+
 - Visualização das consultas agendadas
 - Organização das consultas por data
 - Diferenciação entre consultas presenciais e remotas
@@ -118,43 +119,52 @@ A interface incorpora práticas de acessibilidade, incluindo :
 
 ```
 
-## ✨ Funcionalidades Principais
+## 🔄 Fluxo de Utilização
 
-Controle de Consultas
+```text
+Agenda de Consultas
+        ↓
+Visualização dos Atendimentos
+        ↓
+Filtro por Tipo de Consulta
+        ↓
+Busca por Paciente
+        ↓
+Identificação da Consulta
+        ↓
+Acesso às Informações
+```
+---
 
-Visualização de consultas agendadas por data (Hoje/Amanhã)
+## 💡 Competências Demonstradas
 
-Diferenciação clara entre consultas presenciais e remotas
+Este projeto explora conceitos e práticas relacionados a :
 
-Identificação de casos urgentes
+- Responsive Web Design
+- Mobile First
+- HTML5
+- CSS3
+- JavaScript
+- Manipulação da interface
+- Media Queries
+- Design responsivo
+- Acessibilidade Web
+- Organização de interfaces
+- Experiência do usuário
 
-Informações completas do paciente (nome, idade, gênero, motivo)
-
-## 🔍 Sistema de Filtros
-
-Filtro por tipo : Todas / Presenciais / Remotas / Hoje
-
-Busca em tempo real por paciente ou motivo
-
-Interface otimizada para todos os dispositivos
+---
 
 ## 🎨 Princípios de Design
 
-Mobile First - Desenvolvimento focado em mobile
+**Mobile First** - Desenvolvimento focado em mobile
 
-Unidades Relativas (rem, %, vw) - Responsividade real
+**Unidades Relativas (rem, %, vw)** - Responsividade real
 
-Design System - Cores e espaçamentos consistentes
+**Design System** - Cores e espaçamentos consistentes
 
-Acessibilidade - Navegação por teclado e ARIA labels
+**Acessibilidade** - Navegação por teclado e ARIA labels
 
-## 👥 Autores
-
-Desenvolvimento Principal : Marcus Guedes
-
-Design Base : Layout do Figma fornecido
-
-Adaptações : Baseado em código de referência  
+---
 
 ## 🙏 Agradecimentos
 
@@ -164,6 +174,20 @@ Adaptações : Baseado em código de referência
 
 À comunidade de desenvolvedores por inspirações
 
-## 📄 Licença
+---
 
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
+## 👥 Autor
+
+Marcus Guedes
+
+Marketing | Data Science | Inteligência Artificial | Gestão de Projetos
+
+GitHub: MCLG1661
+LinkedIn: Marcus Guedes
+
+---
+
+⭐ Projeto desenvolvido durante o 7 Days of Code — Alura
+
+
+
