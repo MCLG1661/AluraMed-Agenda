@@ -14,6 +14,14 @@ A aplicação foi desenvolvida seguindo a abordagem Mobile First, adaptando auto
 
 ---
 
+## 🌐 Aplicação Online
+
+**[Acesse o AluraMed Agenda](https://mclg1661.github.io/AluraMed-Agenda/)**
+
+A aplicação está publicada via **GitHub Pages** e pode ser acessada diretamente pelo navegador.
+
+---
+
 ## 💼 Contexto do Projeto
 
 O desafio propõe o desenvolvimento de uma interface para profissionais de uma clínica médica acompanharem sua agenda de consultas.
@@ -104,6 +112,8 @@ A interface incorpora práticas de acessibilidade, incluindo :
 **Font Awesome** - Ícones da Aplicação
 
 **Google Fonts** (Montserrat) - Tipografia
+
+**GitHub Pages** - Deploy e disponibilização pública da aplicação
 
 ---
 
