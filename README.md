@@ -1,6 +1,6 @@
-## 📋 AluraMed Agenda 
+# 📋 AluraMed Agenda
 
-*Interface Responsiva para Gestão de Consultas Médicas*
+> Interface responsiva para visualização e organização de consultas médicas.
 
 ![HTML5](https://img.shields.io/badge/HTML5-Frontend-orange?logo=html5)
 ![CSS3](https://img.shields.io/badge/CSS3-Responsive-blue?logo=css3)
@@ -9,66 +9,56 @@
 ![Mobile First](https://img.shields.io/badge/Approach-Mobile%20First-purple)
 ![Alura](https://img.shields.io/badge/Alura-7DaysOfCode-0A3871)
 
-Projeto Front-end desenvolvido durante o 7 Days of Code — Responsividade Web da Alura, com o objetivo de construir uma interface responsiva para acompanhamento e organização de consultas médicas.
-A aplicação foi desenvolvida seguindo a abordagem Mobile First, adaptando automaticamente a experiência de navegação para diferentes tamanhos de tela.
+O **AluraMed Agenda** é um projeto front-end desenvolvido durante o **7 Days of Code — Responsividade Web da Alura**, com foco na construção de uma interface responsiva para acompanhamento e organização de consultas médicas.
+
+A aplicação foi desenvolvida seguindo a abordagem **Mobile First**, adaptando a experiência para diferentes tamanhos de tela e aplicando conceitos de responsividade, acessibilidade, semântica HTML e organização visual.
 
 ---
 
-## 🌐 Aplicação Online
+## 🌐 Aplicação online
 
-**[Acesse o AluraMed Agenda](https://mclg1661.github.io/AluraMed-Agenda/)**
+**[Acessar o AluraMed Agenda](https://mclg1661.github.io/AluraMed-Agenda/)**
 
 A aplicação está publicada via **GitHub Pages** e pode ser acessada diretamente pelo navegador.
 
 ---
 
-## 💼 Contexto do Projeto
+## 🎯 Contexto do projeto
 
-O desafio propõe o desenvolvimento de uma interface para profissionais de uma clínica médica acompanharem sua agenda de consultas.
-A aplicação apresenta informações dos pacientes e permite diferenciar consultas presenciais e remotas, além de disponibilizar mecanismos para facilitar a localização e organização dos atendimentos.
+O desafio propõe a construção de uma interface para profissionais de uma clínica médica acompanharem sua agenda de consultas.
 
----
+A aplicação organiza informações de pacientes e permite diferenciar atendimentos presenciais e remotos, além de facilitar a localização e visualização das consultas programadas.
 
-## 🎯 Objetivo
-
-Desenvolver uma interface web responsiva que permita visualizar e organizar consultas médicas presenciais e remotas, aplicando na prática conceitos fundamentais de :
-
-- HTML semântico
-- CSS responsivo
-- Mobile First
-- Unidades relativas
-- JavaScript
-- Acessibilidade
-- Experiência do usuário
+O objetivo principal foi transformar um layout de referência em uma interface funcional, responsiva e adaptável.
 
 ---
 
-##✨ Funcionalidades
+## ✨ Funcionalidades
 
-📅 Gestão de Consultas
+### 📅 Gestão de consultas
 
-- Visualização das consultas agendadas
-- Organização das consultas por data
-- Diferenciação entre consultas presenciais e remotas
-- Identificação de atendimentos prioritários
-- Exibição das informações dos pacientes
+- visualização das consultas agendadas;
+- organização dos atendimentos por data;
+- diferenciação entre consultas presenciais e remotas;
+- exibição das informações dos pacientes;
+- identificação visual dos tipos de atendimento.
 
-🔍 Busca e Filtros
+### 🔍 Busca e filtros
 
-A interface permite filtrar as consultas por :
+A interface permite filtrar consultas por:
 
-- Todas
-- Presenciais
-- Remotas
-- Hoje
+- todas;
+- presenciais;
+- remotas;
+- hoje.
 
 Também é possível realizar buscas por paciente ou motivo da consulta.
 
 ---
 
-## 📱 Design Responsivo
+## 📱 Responsividade
 
-O projeto foi desenvolvido utilizando a abordagem Mobile First, priorizando inicialmente a experiência em dispositivos móveis e posteriormente adaptando o layout para telas maiores.
+O projeto foi desenvolvido com abordagem **Mobile First**, priorizando inicialmente dispositivos móveis e evoluindo o layout para telas maiores.
 
 ```text
 Mobile
@@ -76,129 +66,156 @@ Mobile
 Tablet
    ↓
 Desktop
-
 ```
 
-Entre as técnicas utilizadas estão :
+Entre as técnicas utilizadas estão:
 
-- Media Queries
-- Unidades relativas (rem, % e vw)
-- Layouts flexíveis
-- Componentes adaptáveis
--Organização consistente de espaçamentos
-- Tipografia responsiva
+- Media Queries;
+- unidades relativas (`rem`, `%`, `vw`);
+- layouts flexíveis;
+- componentes adaptáveis;
+- organização consistente de espaçamentos;
+- tipografia responsiva.
 
 ---
 
 ## ♿ Acessibilidade
 
-A interface incorpora práticas de acessibilidade, incluindo :
+A interface incorpora práticas de acessibilidade como:
 
-- Navegação por teclado
-- Uso de atributos ARIA
-- Estrutura HTML semântica
-- Organização visual consistente
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-**HTML5** - Estrutura semântica a Aplicasção
-
-**CSS3** - Estilização e Responsividade
-
-**JavaScript (Vanilla)** - Interatividade e Funcionalidades interativas
-
-**Font Awesome** - Ícones da Aplicação
-
-**Google Fonts** (Montserrat) - Tipografia
-
-**GitHub Pages** - Deploy e disponibilização pública da aplicação
+- navegação por teclado;
+- uso de atributos ARIA;
+- estrutura HTML semântica;
+- organização visual consistente;
+- hierarquia de conteúdo mais clara.
 
 ---
 
-## 📂 Estrutura do Projeto
+## 🛠️ Tecnologias utilizadas
+
+### Front-end
+
+- **HTML5** — estrutura semântica da aplicação
+- **CSS3** — estilização e responsividade
+- **JavaScript (Vanilla)** — interatividade e manipulação da interface
+
+### Recursos visuais
+
+- **Font Awesome** — ícones
+- **Google Fonts** — tipografia Montserrat
+
+### Deploy
+
+- **GitHub Pages** — publicação da aplicação
+
+---
+
+## 📂 Estrutura do projeto
 
 ```text
-7DaysOfCode---Responsividade-Web/
+AluraMed-Agenda/
 │
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
-
 ```
 
-## 🔄 Fluxo de Utilização
+---
+
+## 🔄 Fluxo de utilização
 
 ```text
-Agenda de Consultas
+Agenda de consultas
         ↓
-Visualização dos Atendimentos
+Visualização dos atendimentos
         ↓
-Filtro por Tipo de Consulta
+Filtro por tipo de consulta
         ↓
-Busca por Paciente
+Busca por paciente
         ↓
-Identificação da Consulta
+Identificação da consulta
         ↓
-Acesso às Informações
+Acesso às informações
 ```
----
-
-## 💡 Competências Demonstradas
-
-Este projeto explora conceitos e práticas relacionados a :
-
-- Responsive Web Design
-- Mobile First
-- HTML5
-- CSS3
-- JavaScript
-- Manipulação da interface
-- Media Queries
-- Design responsivo
-- Acessibilidade Web
-- Organização de interfaces
-- Experiência do usuário
 
 ---
 
-## 🎨 Princípios de Design
+## 💡 Competências demonstradas
 
-**Mobile First** - Desenvolvimento focado em mobile
+Este projeto demonstra conhecimentos e práticas relacionados a:
 
-**Unidades Relativas (rem, %, vw)** - Responsividade real
+- HTML semântico;
+- CSS responsivo;
+- Responsive Web Design;
+- Mobile First;
+- Media Queries;
+- JavaScript Vanilla;
+- manipulação de interface;
+- acessibilidade web;
+- organização de componentes;
+- experiência do usuário;
+- publicação com GitHub Pages.
 
-**Design System** - Cores e espaçamentos consistentes
+---
 
-**Acessibilidade** - Navegação por teclado e ARIA labels
+## 🎨 Princípios aplicados
+
+**Mobile First**  
+Desenvolvimento iniciado pela experiência em dispositivos móveis.
+
+**Responsividade real**  
+Uso de layouts flexíveis, unidades relativas e Media Queries.
+
+**Consistência visual**  
+Organização de cores, tipografia e espaçamentos.
+
+**Acessibilidade**  
+Uso de semântica, navegação por teclado e atributos ARIA.
+
+---
+
+## 🚀 Como executar localmente
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/MCLG1661/AluraMed-Agenda.git
+```
+
+Entre na pasta:
+
+```bash
+cd AluraMed-Agenda
+```
+
+Abra o arquivo:
+
+```text
+index.html
+```
+
+em seu navegador.
+
+---
+
+## 👤 Autor
+
+**Marcus Guedes**
+
+Marketing • Gestão de Projetos • Data Analytics • Inteligência Artificial aplicada a negócios
+
+- GitHub: [MCLG1661](https://github.com/MCLG1661)
+- LinkedIn: [Marcus Guedes](https://www.linkedin.com/in/marcusguedes/)
 
 ---
 
 ## 🙏 Agradecimentos
 
-À equipe da Alura pelo desafio proposto
+Projeto desenvolvido durante o **7 Days of Code — Responsividade Web da Alura**.
 
-À monitora Natália F. Desenvolvedora Front-end
-
-À comunidade de desenvolvedores por inspirações
+Agradecimento à equipe da Alura e à comunidade de desenvolvedores que contribui com conteúdos e referências para evolução contínua.
 
 ---
 
-## 👥 Autor
-
-Marcus Guedes
-
-Marketing | Data Science | Inteligência Artificial | Gestão de Projetos
-
-GitHub: MCLG1661
-
-LinkedIn: Marcus Guedes
-
----
-
-⭐ Projeto desenvolvido durante o 7 Days of Code — Alura
-
-
-
+⭐ Projeto de estudo e portfólio focado em **Responsividade Web, Mobile First e Acessibilidade**.
