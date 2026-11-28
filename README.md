@@ -13,6 +13,10 @@ O **AluraMed Agenda** é um projeto front-end desenvolvido durante o **7 Days of
 
 A aplicação foi desenvolvida seguindo a abordagem **Mobile First**, adaptando a experiência para diferentes tamanhos de tela e aplicando conceitos de responsividade, acessibilidade, semântica HTML e organização visual.
 
+## English overview
+
+A mobile-first appointment scheduling demo built with HTML, CSS, and vanilla JavaScript. It supports search, filters, and appointments entered for demonstration. Added appointments stay in page memory and are cleared on reload.
+
 ---
 
 ## 🌐 Aplicação online
