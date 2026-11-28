@@ -83,7 +83,6 @@ const consultationsData = [
 // ===== ESTADO DA APLICAÇÃO =====
 let currentFilter = 'all';
 let searchTerm = '';
-let currentDateFilter = 'all';
 let currentPage = 'consultas';
 
 // ===== INICIALIZAÇÃO =====
@@ -96,8 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupFloatingButton();
     setupFooterNavigation();
     
-    // Inicializar filtro "Hoje" como ativo
-    document.querySelector('.tab-btn[data-filter="today"]')?.classList.add('ativo');
+    setupInlineConsultationForm();
     
     console.log('MedControl inicializado com sucesso!');
 });
@@ -260,24 +258,18 @@ function setupFooterNavigation() {
 
 // ===== RENDERIZAÇÃO DE CONSULTAS (Adaptado) =====
 function renderConsultations() {
-    const container = document.querySelector('.consultations-list');
+    const container = document.getElementById('dynamic-consultations');
     const noResults = document.getElementById('no-results');
-    const hojeSection = document.querySelector('.consultas__data:first-of-type');
-    const amanhaSection = document.querySelector('.consultas__data:last-of-type');
-    
-    if (!container) return;
-    
-    // Limpar apenas os cards dinâmicos, mantendo a estrutura
-    const existingCards = container.querySelectorAll('.consulta__card');
-    existingCards.forEach(card => card.remove());
-    
+    const currentDates = agendaDates();
+    container.replaceChildren();
+
     // Filtrar consultas
     const filteredConsultations = consultationsData.filter(consultation => {
         // Aplicar filtro de tipo
         if (currentFilter === 'in-person' && consultation.type !== 'in-person') return false;
         if (currentFilter === 'remote' && consultation.type !== 'remote') return false;
-        if (currentFilter === 'today' && consultation.date !== 'Hoje') return false;
-        if (currentFilter === 'tomorrow' && consultation.date !== 'Amanhã') return false;
+        if (currentFilter === 'today' && consultationDateKey(consultation, currentDates) !== currentDates.today) return false;
+        if (currentFilter === 'tomorrow' && consultationDateKey(consultation, currentDates) !== currentDates.tomorrow) return false;
         
         // Aplicar filtro de busca
         if (searchTerm) {
@@ -291,51 +283,62 @@ function renderConsultations() {
         return true;
     });
     
-    // Verificar se há resultados
-    if (filteredConsultations.length === 0) {
-        if (noResults) noResults.style.display = 'block';
-        // Ocultar seções sem consultas
-        if (hojeSection) hojeSection.style.display = 'none';
-        if (amanhaSection) amanhaSection.style.display = 'none';
-        return;
+    noResults.style.display = filteredConsultations.length ? 'none' : 'block';
+
+    const groups = new Map();
+    for (const consultation of filteredConsultations) {
+        const date = consultationDateKey(consultation, currentDates);
+        if (!groups.has(date)) groups.set(date, []);
+        groups.get(date).push(consultation);
     }
-    
-    // Esconder mensagem de nenhum resultado
-    if (noResults) noResults.style.display = 'none';
-    
-    // Mostrar seções
-    if (hojeSection) hojeSection.style.display = 'flex';
-    if (amanhaSection) amanhaSection.style.display = 'flex';
-    
-    // Agrupar consultas por data
-    const consultasHoje = filteredConsultations.filter(c => c.date === 'Hoje');
-    const consultasAmanha = filteredConsultations.filter(c => c.date === 'Amanhã');
-    
-    // Renderizar consultas de hoje
-    if (consultasHoje.length > 0 && hojeSection) {
-        renderConsultationGroup(consultasHoje, container, 'first');
+
+    for (const date of [...groups.keys()].sort()) {
+        const heading = document.createElement('div');
+        heading.className = 'consultas__data';
+        const label = document.createElement('strong');
+        label.textContent = agendaDateLabel(date, currentDates);
+        heading.append(label);
+
+        const list = document.createElement('ul');
+        list.className = 'consultations-list';
+        for (const consultation of groups.get(date)) {
+            list.append(createConsultationCard(consultation));
+        }
+        container.append(heading, list);
     }
-    
-    // Renderizar consultas de amanhã
-    if (consultasAmanha.length > 0 && amanhaSection) {
-        renderConsultationGroup(consultasAmanha, container, 'last');
-    }
-    
-    // Adicionar event listeners aos botões das consultas
+
     addConsultationEventListeners();
 }
 
-// ===== RENDERIZAR GRUPO DE CONSULTAS =====
-function renderConsultationGroup(consultations, container, position = 'append') {
-    consultations.forEach(consultation => {
-        const consultationCard = createConsultationCard(consultation);
-        
-        if (position === 'first' && container.firstChild) {
-            container.insertBefore(consultationCard, container.firstChild.nextSibling);
-        } else {
-            container.appendChild(consultationCard);
-        }
-    });
+function localDateKey(date) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function agendaDates() {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    return { today: localDateKey(today), tomorrow: localDateKey(tomorrow) };
+}
+
+function consultationDateKey(consultation, dates) {
+    if (consultation.date === 'Hoje') return dates.today;
+    if (consultation.date === 'Amanhã') return dates.tomorrow;
+    return consultation.date;
+}
+
+function agendaDateLabel(date, dates) {
+    if (date === dates.today) return 'Hoje';
+    if (date === dates.tomorrow) return 'Amanhã';
+    return date.split('-').reverse().join('/');
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
 }
 
 // ===== CRIAR CARD DE CONSULTA (Adaptado) =====
@@ -386,7 +389,7 @@ function createConsultationCard(consultation) {
                         <i class="fas fa-user"></i>
                     </div>
                     <div>
-                        <strong>${consultation.patientName}</strong>
+                        <strong>${escapeHtml(consultation.patientName)}</strong>
                         <span>
                             <span aria-hidden="true" class="consulta-tipo">
                                 ${typeIcon} ${typeText}
@@ -402,16 +405,16 @@ function createConsultationCard(consultation) {
             <div class="consulta__card-conteudo">
                 <div class="detail-row">
                     <span class="detail-label">Horário</span>
-                    <span class="detail-value">${consultation.time} (${consultation.duration})</span>
+                    <span class="detail-value">${escapeHtml(consultation.time)} (${escapeHtml(consultation.duration)})</span>
                 </div>
                 ${consultation.type === 'remote' ? 
                     `<div class="detail-row">
                         <span class="detail-label">Motivo</span>
-                        <span class="detail-value">${consultation.reason}</span>
+                        <span class="detail-value">${escapeHtml(consultation.reason)}</span>
                     </div>` : 
                     `<div class="detail-row">
                         <span class="detail-label">Local</span>
-                        <span class="detail-value">${consultation.additionalInfo}</span>
+                        <span class="detail-value">${escapeHtml(consultation.additionalInfo)}</span>
                     </div>`
                 }
                 <div class="consulta__card-acoes">
@@ -498,15 +501,15 @@ function showConsultationDetails(consultation) {
     const detailsHtml = `
         <div class="consultation-details-modal">
             <h3>Detalhes da Consulta</h3>
-            <p><strong>Paciente:</strong> ${consultation.patientName}</p>
-            <p><strong>Idade:</strong> ${consultation.age} anos</p>
-            <p><strong>Gênero:</strong> ${consultation.gender}</p>
-            <p><strong>Data:</strong> ${consultation.date}</p>
-            <p><strong>Horário:</strong> ${consultation.time}</p>
-            <p><strong>Duração:</strong> ${consultation.duration}</p>
-            <p><strong>Motivo:</strong> ${consultation.reason}</p>
+            <p><strong>Paciente:</strong> ${escapeHtml(consultation.patientName)}</p>
+            <p><strong>Idade:</strong> ${consultation.age === null ? 'Não informada' : escapeHtml(consultation.age) + ' anos'}</p>
+            <p><strong>Gênero:</strong> ${escapeHtml(consultation.gender)}</p>
+            <p><strong>Data:</strong> ${escapeHtml(agendaDateLabel(consultationDateKey(consultation, agendaDates()), agendaDates()))}</p>
+            <p><strong>Horário:</strong> ${escapeHtml(consultation.time)}</p>
+            <p><strong>Duração:</strong> ${escapeHtml(consultation.duration)}</p>
+            <p><strong>Motivo:</strong> ${escapeHtml(consultation.reason)}</p>
             <p><strong>Tipo:</strong> ${consultation.type === 'remote' ? 'Consulta Remota' : 'Consulta Presencial'}</p>
-            <p><strong>Informações:</strong> ${consultation.additionalInfo}</p>
+            <p><strong>Informações:</strong> ${escapeHtml(consultation.additionalInfo)}</p>
             ${consultation.urgent ? '<p class="urgent-notice">⚠️ Consulta Urgente</p>' : ''}
         </div>
     `;
@@ -517,36 +520,33 @@ function showConsultationDetails(consultation) {
 // ===== FORMULÁRIO DE NOVA CONSULTA =====
 function showNewConsultationForm(type) {
     const formTitle = type === 'home' ? 'Nova Consulta Domiciliar' : 'Nova Consulta por Vídeo';
-    const typeText = type === 'home' ? 'domiciliar' : 'por vídeo';
     
     const formHtml = `
         <form id="new-consultation-form" class="consultation-form">
             <div class="form-group">
-                <label for="patient-name">Nome do Paciente *</label>
-                <input type="text" id="patient-name" required placeholder="Digite o nome completo">
+                <label for="modal-patient-name">Nome do Paciente *</label>
+                <input type="text" id="modal-patient-name" required placeholder="Digite o nome completo">
             </div>
             
             <div class="form-group">
-                <label for="patient-age">Idade *</label>
-                <input type="number" id="patient-age" required min="0" max="120" placeholder="Idade">
+                <label for="modal-patient-age">Idade *</label>
+                <input type="number" id="modal-patient-age" required min="0" max="120" placeholder="Idade">
             </div>
             
             <div class="form-group">
-                <label for="consultation-date">Data da Consulta *</label>
-                <input type="date" id="consultation-date" required>
+                <label for="modal-consultation-date">Data da Consulta *</label>
+                <input type="date" id="modal-consultation-date" required>
             </div>
             
             <div class="form-group">
-                <label for="consultation-time">Horário *</label>
-                <input type="time" id="consultation-time" required>
+                <label for="modal-consultation-time">Horário *</label>
+                <input type="time" id="modal-consultation-time" required>
             </div>
             
             <div class="form-group">
-                <label for="consultation-reason">Motivo da Consulta *</label>
-                <textarea id="consultation-reason" required placeholder="Descreva o motivo da consulta"></textarea>
+                <label for="modal-consultation-reason">Motivo da Consulta *</label>
+                <textarea id="modal-consultation-reason" required placeholder="Descreva o motivo da consulta"></textarea>
             </div>
-            
-            <input type="hidden" id="consultation-type" value="${type}">
             
             <div class="form-actions">
                 <button type="button" class="btn-terciario" onclick="closeModal()">Cancelar</button>
@@ -557,68 +557,66 @@ function showNewConsultationForm(type) {
     
     showModal(formTitle, formHtml);
     
-    // Preencher data atual
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('consultation-date').value = today;
-    
-    // Configurar envio do formulário
     const form = document.getElementById('new-consultation-form');
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            submitNewConsultation(type);
+    form.querySelector('#modal-consultation-date').value = agendaDates().today;
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const added = submitNewConsultation({
+            patientName: form.querySelector('#modal-patient-name').value,
+            age: form.querySelector('#modal-patient-age').valueAsNumber,
+            date: form.querySelector('#modal-consultation-date').value,
+            time: form.querySelector('#modal-consultation-time').value,
+            reason: form.querySelector('#modal-consultation-reason').value,
+            type: type === 'home' ? 'in-person' : 'remote',
         });
-    }
+        if (added) closeModal();
+    });
 }
 
-function submitNewConsultation(type) {
-    const patientName = document.getElementById('patient-name').value;
-    const consultationDate = document.getElementById('consultation-date').value;
-    const consultationTime = document.getElementById('consultation-time').value;
-    
-    if (!patientName || !consultationDate || !consultationTime) {
-        showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
-        return;
-    }
-    
-    // Formatar data
-    const dateObj = new Date(consultationDate);
-    const formattedDate = dateObj.toLocaleDateString('pt-BR', { 
-        day: '2-digit', 
-        month: '2-digit', 
-        year: 'numeric' 
+function setupInlineConsultationForm() {
+    const form = document.getElementById('add-consultation-form');
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const [date, time] = data.get('consultation-date').split('T');
+        const added = submitNewConsultation({
+            patientName: data.get('patient-name'),
+            age: null,
+            date,
+            time,
+            reason: data.get('observations'),
+            type: data.get('consultation-type'),
+        });
+        if (added) form.reset();
     });
-    
-    // Criar nova consulta
-    const newConsultation = {
+}
+
+function submitNewConsultation({ patientName, age, date, time, reason, type }) {
+    patientName = patientName.trim();
+    if (!patientName || !date || !time) {
+        showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
+        return false;
+    }
+
+    consultationsData.push({
         id: consultationsData.length + 1,
-        patientName: patientName,
-        age: parseInt(document.getElementById('patient-age').value) || 30,
-        gender: "Não informado",
-        type: type === 'home' ? 'in-person' : 'remote',
-        date: "Amanhã", // Para demonstração
-        time: `${consultationTime} - ${addHour(consultationTime)}`,
-        duration: "1 hora",
-        reason: document.getElementById('consultation-reason').value || "Consulta agendada",
-        additionalInfo: type === 'home' ? "Endereço a confirmar" : "Consulta remota",
+        patientName,
+        age,
+        gender: 'Não informado',
+        type,
+        date,
+        time: `${time} - ${addHour(time)}`,
+        duration: '1 hora',
+        reason: reason.trim() || 'Consulta agendada',
+        additionalInfo: type === 'in-person' ? 'Endereço a confirmar' : 'Consulta remota',
         urgent: false,
         completed: false,
-        hasAudioOption: type !== 'home'
-    };
-    
-    // Adicionar à lista
-    consultationsData.push(newConsultation);
-    
-    // Fechar modal
-    closeModal();
-    
-    // Mostrar notificação
-    showNotification(`Consulta ${type === 'home' ? 'domiciliar' : 'por vídeo'} agendada para ${patientName}!`, 'success');
-    
-    // Atualizar lista
-    setTimeout(() => {
-        renderConsultations();
-    }, 500);
+        hasAudioOption: type === 'remote'
+    });
+
+    renderConsultations();
+    showNotification(`Consulta agendada para ${patientName}!`, 'success');
+    return true;
 }
 
 // ===== NAVEGAÇÃO ENTRE PÁGINAS =====
@@ -684,10 +682,12 @@ function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
     notification.innerHTML = `
-        <span>${message}</span>
+        <span></span>
         <button class="notification-close">&times;</button>
     `;
     
+    notification.querySelector('span').textContent = message;
+
     // Estilos da notificação
     notification.style.cssText = `
         position: fixed;
@@ -761,7 +761,7 @@ function showModal(title, content) {
     modalOverlay.innerHTML = `
         <div class="modal">
             <div class="modal-header">
-                <h3>${title}</h3>
+                <h3></h3>
                 <button class="modal-close">&times;</button>
             </div>
             <div class="modal-content">
@@ -807,6 +807,7 @@ function showModal(title, content) {
         border-bottom: 1px solid #ECECEC;
     `;
     
+    modalHeader.querySelector('h3').textContent = title;
     modalHeader.querySelector('h3').style.cssText = `
         margin: 0;
         font-size: 18px;

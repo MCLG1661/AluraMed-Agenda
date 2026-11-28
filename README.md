@@ -50,9 +50,12 @@ A interface permite filtrar consultas por:
 - todas;
 - presenciais;
 - remotas;
-- hoje.
+- hoje;
+- amanhã.
 
 Também é possível realizar buscas por paciente ou motivo da consulta.
+
+O cadastro é demonstrativo. Use apenas dados fictícios. As novas consultas ficam na memória da página e são perdidas ao recarregar.
 
 ---
 
