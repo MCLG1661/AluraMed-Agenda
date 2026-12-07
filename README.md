@@ -2,12 +2,12 @@
 
 > Interface responsiva para visualização e organização de consultas médicas.
 
-![HTML5](https://img.shields.io/badge/HTML5-Frontend-orange?logo=html5)
-![CSS3](https://img.shields.io/badge/CSS3-Responsive-blue?logo=css3)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow?logo=javascript)
-![Responsive](https://img.shields.io/badge/Design-Responsive-success)
-![Mobile First](https://img.shields.io/badge/Approach-Mobile%20First-purple)
-![Alura](https://img.shields.io/badge/Alura-7DaysOfCode-0A3871)
+![HTML5](docs/badges/badge-483c46874c0001a3399f.svg)
+![CSS3](docs/badges/badge-c60373e5ff9f6bdf0e9f.svg)
+![JavaScript](docs/badges/badge-ca96199a0f9bf3a36a87.svg)
+![Responsive](docs/badges/badge-97668d7c675cc9913438.svg)
+![Mobile First](docs/badges/badge-50ab2b9d10c3635e6cea.svg)
+![Alura](docs/badges/badge-50b003698199d2c41b00.svg)
 
 O **AluraMed Agenda** é um projeto front-end desenvolvido durante o **7 Days of Code — Responsividade Web da Alura**, com foco na construção de uma interface responsiva para acompanhamento e organização de consultas médicas.
 
